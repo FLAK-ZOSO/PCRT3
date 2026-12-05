@@ -32,7 +32,7 @@ def readImage(file):
         with open(file, "rb") as f:
             data = f.read()
     except OSError as e:
-        print(f'{colored('[Error]', 'red')} {e}')
+        print(f"{colored('[Error]', 'red')} {e}")
         return -1
     return data
 
@@ -71,8 +71,8 @@ class PNG:
         status = self.checkFormat(data)
         if status == -1:
             print(
-                f'{colored('[Warning]', 'red')
-                     } The file may be not a PNG image.'
+                f"{colored('[Warning]', 'red')
+                     } The file may be not a PNG image."
             )
             return -1
         return data
@@ -81,14 +81,14 @@ class PNG:
         # Header:89 50 4E 47 0D 0A 1A 0A   %PNG....
         header = data[:8]
         if str2hex(header) != "89504E470D0A1A0A":
-            print(f'{colored('[Detected]', 'green')} Wrong PNG header!')
+            print(f"{colored('[Detected]', 'green')} Wrong PNG header!")
             print(f"File header {str2hex(header)}")
             print("Correct header: 89504E470D0A1A0A")
             if self.choices != "":
                 choice = self.choices
             else:
-                msg = f'{colored('[Notice]', 'yellow')
-                         } Auto fixing? (y or n) [default:y] '
+                msg = f"{colored('[Notice]', 'yellow')
+                         } Auto fixing? (y or n) [default:y] "
                 choice = input(msg)
             if choice == "y" or choice == "":
                 header = binascii.unhexlify("89504E470D0A1A0A")
@@ -125,7 +125,7 @@ class PNG:
         if ihdr == "":
             pos, IHDR = self.findIHDR(data)
             if pos == -1:
-                print(f'{colored('[Detected]', 'green')} Lost IHDR chunk')
+                print(f"{colored('[Detected]', 'green')} Lost IHDR chunk")
                 return -1
             length = struct.unpack("!I", IHDR[:4])[0]
             ihdr = IHDR[8 : 8 + length]
@@ -224,8 +224,8 @@ class PNG:
 
     def makeCritical(self, name, payload):
         print(
-            f'{colored('[Notice]', 'yellow')
-                 } Payload chunk name: {name}'
+            f"{colored('[Notice]', 'yellow')
+                 } Payload chunk name: {name}"
         )
         payload = zlib.compress(payload)
         length = len(payload)
@@ -247,8 +247,8 @@ class PNG:
             name = self.ranAncillaryName()
         name = name[0].lower() + name[1:4].upper()
         print(
-            f'{colored('[Notice]', 'yellow')
-                 } Payload chunk name: {name}'
+            f"{colored('[Notice]', 'yellow')
+                 } Payload chunk name: {name}"
         )
         length = len(payload)
         crc = zlib.crc32((name + payload).encode()) & 0xFFFFFFFF
@@ -385,7 +385,7 @@ class PNG:
         # chunk_ihdr=width(4 bytes)+height(4 bytes)+left(5 bytes)
         pos, IHDR = self.findIHDR(data)
         if pos == -1:
-            print(f'{colored('[Detected]', 'green')} Lost IHDR chunk')
+            print(f"{colored('[Detected]', 'green')} Lost IHDR chunk")
             return -1
         length = struct.unpack("!I", IHDR[:4])[0]
         chunk_type = IHDR[4:8]
@@ -398,7 +398,7 @@ class PNG:
         calc_crc = self.checkcrc(chunk_type, chunk_ihdr, crc)
         if calc_crc is not None:
             print(
-                f'{colored("[Detected]", "green")} Error IHDR CRC found!',
+                f"{colored('[Detected]', 'green')} Error IHDR CRC found!",
                 end="",
             )
             print(f" (offset: {int2hex(pos+4+length)})")
@@ -596,8 +596,8 @@ class PNG:
         pos = data.find(b"IEND")
         if pos == -1:
             print(
-                f'{colored('[Detected]', 'green')
-                   } Lost IEND chunk! Try auto fixing...'
+                f"{colored('[Detected]', 'green')
+                   } Lost IEND chunk! Try auto fixing..."
             )
             IEND = standard_IEND
             print(f"[Finished] Now IEND chunk: {str2hex(IEND)}")
@@ -616,8 +616,8 @@ class PNG:
 
             if data[pos + 8 :] != b"":
                 print(
-                    f'{colored('[Detected]', 'green')} Some data (length: {
-                        len(data[pos+8:])}) append in the end ({data[pos+8:pos+18]})'
+                    f"{colored('[Detected]', 'green')} Some data (length: {
+                        len(data[pos+8:])}) append in the end ({data[pos+8:pos+18]})"
                 )
                 while True:
                     msg = f'{colored(
